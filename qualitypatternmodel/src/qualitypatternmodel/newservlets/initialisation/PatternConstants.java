@@ -297,4 +297,8 @@ public class PatternConstants {
     public static String LINKMIMETYPEIFCOMPSET_ID = "LinkMimeTypeIfCompSet";
     public static String LINKMIMETYPEIFCOMPSET_NAME = "default";
     public static String LINKMIMETYPEIFCOMPSET_DESCR = "Check MIME Type if field values are within a list of allowed terms.";
+
+    public static String MAND2PROPORTEXT_ID = "Mand2PropOrText";
+    public static String MAND2PROPORTEXT_NAME = "Two properties or text";
+    public static String MAND2PROPORTEXT_DESCR = "Check if an element contains two properties or alternatively text.";
 }
