@@ -132,7 +132,7 @@ public class InitialisationServlet extends HttpServlet {
 
 //	      VARIANTS_FOLDER: /templates/variants
 		String variants = System.getenv(ServletConstants.ENV_VARIANTS_FOLDER);
-		if (variants != null && ensureDirectoryAccess(variants))
+		if (variants != null) // && ensureDirectoryAccess(variants))
 			ServletConstants.VARIANTS_FOLDER = variants;
 		else 
 			ServletConstants.VARIANTS_FOLDER = scon.getRealPath(ServletConstants.VARIANTS_FOLDER_DEFAULT);
