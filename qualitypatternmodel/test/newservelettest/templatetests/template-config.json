@@ -839,6 +839,20 @@
             }
         }
 	],
+    "Mand2PropOrText": [
+		{
+            "expected": {
+                "totalIncidents": 3,
+                "totalFindings": 8
+            },
+            "params": {
+				"0": "//mand2proportext/element",
+				"1": "/@before",
+				"2": "/@after",
+				"3": "/text()"
+            }
+        }
+	],
     "Mand2EleOr": [
 		{
             "expected": {
@@ -2103,6 +2117,17 @@
 			"params": {
 				"0": "true",
 				"1": "//validlink/link",
+				"2": "/text()"
+			}
+		},
+		{
+			"expected": {
+				"totalIncidents": 0,
+				"totalFindings": 11
+			},
+			"params": {
+				"0": "true",
+				"1": "//validlink/lidoconcept/link",
 				"2": "/text()"
 			}
 		}
