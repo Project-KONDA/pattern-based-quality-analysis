@@ -15,6 +15,7 @@
 		<pair equal="true"><a>false</a><b>false</b></pair>
 		<pair equal="false"><a>true</a><b>false</b></pair>
 	</comp>
+
 	<compset>
 		<value match="abc">true</value>
 		<value match="def">false</value>
@@ -23,6 +24,7 @@
 		<value match="abc012"></value>
 		<value match="abc012"/>
 	</compset>
+
 	<values>
 		<value>abc</value>
 		<value>abcdefghijklmnopqrstuvwxyz</value>
@@ -33,6 +35,7 @@
 		<value>   </value>
 		<value/>
 	</values>
+
 	<valuelists>
 		<list id="0" name="012"><value>true</value><value>yes</value><value>false</value><value>no</value>
 			<a>1</a><a>1</a><a>2</a><b/><b/><b/>
@@ -52,7 +55,7 @@
 			<b/>
 		</list>
 	</valuelists>
-	
+
 	<mand>
 		<element id="0" att="x" att2="y" att3="z"><subelement/><subelement2/></element>
 		<element id="1" att="x"></element>
@@ -60,8 +63,18 @@
 		<element id="3" att3="z"><subelement2/><subelement3/></element>
 		<element id="4" att2="y"><subelement3/></element>
 	</mand>
-	
-	
+
+	<mand2proportext>
+		<element id="0" ok="y" after="1" before="2">text</element>
+		<element id="1" ok="y" after="1" before="2"/>
+		<element id="2" ok="y" after="1">text</element>
+		<element id="3" ok="y" before="2">text</element>
+		<element id="4" ok="y">text</element>
+		<element id="5" ok="n" before="2"/>
+		<element id="6" ok="n" after="1"/>
+		<element id="7" ok="n"/>
+	</mand2proportext>
+
 	<linkmime>
 		<link id="0" type="-">nothing</link>
 		<link id="1" type="text/html">http://www.google.de</link>
@@ -71,6 +84,7 @@
 		<link id="5" type="image/jpeg">https://picsum.photos/1000/1000</link>
 		<link id="6" type="image/jpg">https://www.runesdb.de/image-service/17125/full/max/0/default.jpg</link>
 	</linkmime>
+
 	<linkimagesize>
 		<link valid="false">nothing</link>
 		<link size="invalid">http://www.google.de</link>
@@ -79,6 +93,7 @@
 		<link size="2496x1664">https://picsum.photos/2496/1664</link>
 		<link size="2500x1912">https://picsum.photos/2500/1912</link>
 	</linkimagesize>
+
 	<linkimagesizeifcompset>
 		<link comp="true" valid="false">nothing</link>
 		<link comp="true" size="invalid">http://www.google.de</link>
@@ -87,6 +102,7 @@
 		<link comp="false" size="256x256">https://picsum.photos/256/256</link>
 		<link comp="false" size="2500x1912">https://picsum.photos/2500/1912</link>
 	</linkimagesizeifcompset>
+
 	<linkimagesizeifcompset2>
 		<link state="ok" type="Bild">http://resources.digicult-museen.net/dam/provided_image/m5ea54539bef06</link> <!-- ok -->
 		<link state="ok" type="Vorschaubild">http://resources.digicult-museen.net/dam/provided_image/m5ea54539bef06</link> <!-- ok -->
@@ -104,6 +120,7 @@
 		<link state="small" g1="true" g2="true" type="http://terminology.lido-schema.org/lido00480">http://resources.digicult-museen.net/dam/provided_image/m5ea5453a433bb</link> <!--  yes, valid, 482x600 -->
 		<link state="small" g1="true" g2="true" type="http://terminology.lido-schema.org/lido00480">https://emuseum.duesseldorf.de/internal/media/dispatcher/415493/preview</link> <!--  yes, valid, 500x706 -->
 	</linkimagesizeifcompset2>
+
 	<linksource>
 		<link id="0" valid="true">https://www.wikidata.org/entity/Q22731</link>
 		<link id="1" valid="true">https://www.wikidata.org/entity/Q923113</link>
@@ -113,6 +130,7 @@
 		<link id="5" valid="false">http://vocab.getty.edu/aat/invalid/invalid/invalid/invalid</link>
 		<link id="6" valid="false">nothing</link>
 	</linksource>
+
 	<linksourcelists>
 		<list id="0">
 			<link id="2" valid="false">https://xwww.wikidata.org/INVALID</link>
@@ -139,6 +157,7 @@
 		<list id="5">
 		</list>
 	</linksourcelists>
+
 	<validlink>
 		<link valid="false">nothing</link>
 		<link valid="true">http://www.google.de</link>
@@ -170,6 +189,7 @@
 		<uniquevalueC id="7">04</uniquevalueC>
 		<uniquevalueC id="8">05</uniquevalueC>
 	</uniquevalue>
+
 	<uniquelists>
 		<list id="0"><value>a</value></list>
 		<list id="1"><value>a</value><value>b</value><value>c</value><value>d</value></list>
@@ -178,6 +198,7 @@
 		<list id="4"><value>a</value><value>a</value></list>
 		<list id="5"></list>
 	</uniquelists>
+
 	<hundredlinks>
 		<link>_DSC3552_kleib.jpg</link>
 		<link>_DSC3554_klein.jpg</link>
