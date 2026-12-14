@@ -16,12 +16,12 @@
             "exampleValue":"Work Type Reference",
             "description":"property of interest that should contain a valid link"
         },
-        {"text":"is a valid link to one of"},
+        {"text":"is a valid link that matches one one of"},
         {
-            "name":"domain-urls",
+            "name":"domain-url-regexes",
             "params":[1],
             "exampleValue":"www.wikidata.org, www.vocab.getty.edu",
-            "description":"domains"
+            "description":"domain regexies"
         },
         {"text":"."},
         {

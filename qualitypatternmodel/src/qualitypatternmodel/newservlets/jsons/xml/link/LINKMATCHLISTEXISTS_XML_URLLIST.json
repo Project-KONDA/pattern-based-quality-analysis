@@ -4,7 +4,7 @@
     "name":"url-list",
 	"typeConstraint":true,
 	"custom": {
-		"description": "url-list variant for LinkMatchExists_xml",
+		"description": "url-list variant for LinkMatchListExists_xml",
 		"type": ["ref", "vocab"],
 		"scope": "hierarchical"
 	},

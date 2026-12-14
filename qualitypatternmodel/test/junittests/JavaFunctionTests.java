@@ -126,7 +126,7 @@ public class JavaFunctionTests {
 		assertEquals(expected, result);
 	}
 
-	private static boolean isOffline(String link) {
+	public static boolean isOffline(String link) {
 	    try {
 	    	link = link.trim();
 	    	URI uri = URI.create(link);

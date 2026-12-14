@@ -46,7 +46,7 @@ public class LinkSourceOperatorImpl extends OneArgJavaListOperatorImpl implement
 	
 	public static Boolean apply2(String url, Boolean negate, List<String> urls) {
 		for (String part: urls) {
-			if (url.contains(part)) {
+			if (url.matches(part)) {
 				Boolean result = LinkOperatorUtil.evaluateResponseCode(url.trim());
 				return result? !negate: negate;
 			}
