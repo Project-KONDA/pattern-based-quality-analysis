@@ -126,14 +126,14 @@ public class JavaFunctionTests {
 		assertEquals(expected, result);
 	}
 
-	private static boolean isOffline(String link) {
+	public static boolean isOffline(String link) {
 	    try {
 	    	link = link.trim();
 	    	URI uri = URI.create(link);
 	    	URL url = uri.toURL();
 			HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 	        connection.setRequestMethod("GET");
-	        connection.setConnectTimeout(50);
+	        connection.setConnectTimeout(500);
 	        connection.setReadTimeout(5000);
 	        connection.getResponseCode();
 	        return false;

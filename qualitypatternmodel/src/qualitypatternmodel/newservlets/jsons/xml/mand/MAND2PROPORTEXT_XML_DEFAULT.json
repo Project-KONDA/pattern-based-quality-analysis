@@ -1,0 +1,40 @@
+{
+    "template": "Mand2PropOrText_xml",
+    "custom": {
+        "scope": "all three scopes",
+        "description": "default variant for Mand2PropOrText_xml",
+        "type": ["exist"]
+    },
+    "name": "default",
+    "language": "xml",
+    "fragments": [
+        {"text": "Each"},
+        {
+            "name": "element",
+            "description": "",
+            "params": [0],
+            "exampleValue": "date"
+        },
+        {"text": "has either"},
+        {
+            "name": "Property A",
+            "description": "",
+            "params": [1],
+            "exampleValue": "not Before"
+        },
+        {"text": "and"},
+        {
+            "name": "Property B",
+            "description": "",
+            "params": [2],
+            "exampleValue": "not After"
+        },
+        {"text": "or text."},
+        
+        {
+            "params": [3],
+            "value": "/text()"
+        }
+    ],
+    "typeConstraint": true
+}

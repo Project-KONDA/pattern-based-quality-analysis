@@ -1,11 +1,11 @@
 package newservelettest.xmlapitests;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.doAnswer;
-import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -28,6 +28,7 @@ import org.json.JSONObject;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
@@ -58,6 +59,8 @@ import qualitypatternmodel.newservlets.VariantsServlet;
 import qualitypatternmodel.utility.Constants;
 import qualitypatternmodel.utility.ConstantsJSON;
 import qualitypatternmodel.utility.EMFModelLoad;
+import qualitypatternmodel.utility.Util;
+import qualitypatternmodel.utility.xmlprocessors.XmlServletUtility;
 
 public class APICallTests {
 	private static final boolean DELETE = true;
@@ -76,6 +79,8 @@ public class APICallTests {
 
 			testBasics();
 			testLogDeletion();
+			testJSONDeletion();
+			testRelativeQuery();
 			testConstraintCopyServlet();
 			testConstraintDatabaseServlet();
 			testConstraintDataModelServlet();
@@ -282,6 +287,9 @@ public class APICallTests {
 	}
 
 	static void assertExecuteResultObject(JSONObject resultObject, Boolean forceResult) {
+		assertExecuteResultObject(resultObject, forceResult, true);
+	}
+	static void assertExecuteResultObject(JSONObject resultObject, Boolean forceResult, Boolean valid) {
 		assert(resultObject.has(ConstantsJSON.RESULT));
 		assert(resultObject.has(ConstantsJSON.TOTAL_FINDINGS));
 		assert(resultObject.has(ConstantsJSON.TOTAL_INCIDENCES));
@@ -291,25 +299,28 @@ public class APICallTests {
 		assert(resultObject.has(ConstantsJSON.CONSTRAINT_IDS));
 		assert(resultObject.has(ConstantsJSON.CONSTRAINTSIZE));
 		assert(resultObject.has(ConstantsJSON.DURATION));
+		assert(resultObject.has(ConstantsJSON.STATUS));
 
-		assert(!resultObject.has(ConstantsJSON.FAILEDFILES));
-		assert(!resultObject.has(ConstantsJSON.FAILEDCONSTRAINTS));
+		if (valid) {
+			assert(!resultObject.has(ConstantsJSON.FAILEDFILES));
+			assert(!resultObject.has(ConstantsJSON.FAILEDCONSTRAINTS));
 
-		JSONArray result = resultObject.getJSONArray(ConstantsJSON.RESULT);
-		assert(result.length() > 0);
-		for (int i = 0; i < result.length(); i++) {
-			JSONObject object = result.getJSONObject(i);
-			assert(object.has(ConstantsJSON.CONSTRAINT_ID));
-			assert(object.has(ConstantsJSON.CONSTRAINT_NAME));
-			assert(object.has(ConstantsJSON.FILE));
-			assert(object.has(ConstantsJSON.INCIDENTS));
-			assert(object.has(ConstantsJSON.TOTAL_FINDINGS));
-			assert(object.has(ConstantsJSON.TOTAL_INCIDENCES));
-			assert(object.has(ConstantsJSON.TOTAL_COMPLIANCES));
-//			assert(object.has(ConstantsJSON.TECHNOLOGY));
-//			assert(object.has(ConstantsJSON.LANGUAGE));
-			JSONArray incidents = object.getJSONArray(ConstantsJSON.INCIDENTS);
-			assert(!forceResult || (incidents.length() > 0));
+			JSONArray result = resultObject.getJSONArray(ConstantsJSON.RESULT);
+			assert(result.length() > 0);
+			for (int i = 0; i < result.length(); i++) {
+				JSONObject object = result.getJSONObject(i);
+				assert(object.has(ConstantsJSON.CONSTRAINT_ID));
+				assert(object.has(ConstantsJSON.CONSTRAINT_NAME));
+				assert(object.has(ConstantsJSON.FILE));
+				assert(object.has(ConstantsJSON.INCIDENTS));
+				assert(object.has(ConstantsJSON.TOTAL_FINDINGS));
+				assert(object.has(ConstantsJSON.TOTAL_INCIDENCES));
+				assert(object.has(ConstantsJSON.TOTAL_COMPLIANCES));
+//				assert(object.has(ConstantsJSON.TECHNOLOGY));
+//				assert(object.has(ConstantsJSON.LANGUAGE));
+				JSONArray incidents = object.getJSONArray(ConstantsJSON.INCIDENTS);
+				assert(!forceResult || (incidents.length() > 0));
+			}
 		}
 	}
 
@@ -466,6 +477,44 @@ public class APICallTests {
                 .filter(f -> f.getName().endsWith(".log"))
                 .toArray(File[]::new);
         assertEquals(array.length, datesNew.length+1);
+	}
+	
+	@Test
+	public void testJSONDeletion() throws IOException {
+
+		// initialization: create versions, reset all generated files
+		InitialisationServlet.checkConstraintVersions();
+		String path = ServletConstants.constraintPatternFolderPath(Constants.XML) + "/" + "test.json";
+		Util.exportJson(new JSONObject(), path);
+		assert(new File(path).exists());
+
+		// check 1: version is ok -> file is kept and number stays
+		assertEquals(ServletUtilities.getNumber(ServletConstants.SAVEFILE, Constants.VERSION_XML_CONSTRAINTS_NAME, "version"), Constants.VERSION_XML_CONSTRAINTS);
+		InitialisationServlet.checkConstraintVersions();
+		assert(new File(path).exists());
+		assertEquals(ServletUtilities.getNumber(ServletConstants.SAVEFILE, Constants.VERSION_XML_CONSTRAINTS_NAME, "version"), Constants.VERSION_XML_CONSTRAINTS);
+
+		// check 2: version is old -> file is deleted and number gets overwritten 
+		ServletUtilities.setNumber(ServletConstants.SAVEFILE, Constants.VERSION_XML_CONSTRAINTS_NAME, Constants.VERSION_XML_CONSTRAINTS-1, "version");
+		assertEquals(ServletUtilities.getNumber(ServletConstants.SAVEFILE, Constants.VERSION_XML_CONSTRAINTS_NAME, "version"), Constants.VERSION_XML_CONSTRAINTS-1);
+		InitialisationServlet.checkConstraintVersions();
+		assert(!(new File(path).exists()));
+		assertEquals(ServletUtilities.getNumber(ServletConstants.SAVEFILE, Constants.VERSION_XML_CONSTRAINTS_NAME, "version"), Constants.VERSION_XML_CONSTRAINTS);
+	}
+
+	@Test
+	public void testRelativeQuery() {
+		JSONObject mockJson = new JSONObject("{\"datamodels\": {\"LIDO 1.1\": {\"namespaces\": {\"lido\": \"http://www.lido-schema.org\"},\"record_root\": {\"path\": \"//lido:lido\"},\"record_identifier\": {\"path\": \"./lido:lidoRecID\"}}}}");
+	    try (MockedStatic<Util> mockedUtil = mockStatic(Util.class)) {
+	    	String datamodelsfile_before = ServletConstants.DATAMODELSFILE;  
+	    	ServletConstants.DATAMODELSFILE = "test";
+	        mockedUtil.when(() -> Util.loadJson("test")).thenReturn(mockJson);
+	        String relative = ServletUtilities.getRelativeQueryID("LIDO 1.1");
+	        assertDoesNotThrow(() -> XmlServletUtility.validateQuery(relative));
+	        assert(relative.contains("/ancestor::lido:lido/lido:lidoRecID/normalize-space(.)"));
+	        mockedUtil.verify(() -> Util.loadJson("test"));
+	    	ServletConstants.DATAMODELSFILE = datamodelsfile_before;
+	    }
 	}
 
 	@Test
@@ -813,15 +862,44 @@ public class APICallTests {
 		params.put("XmlPath_Element_3", new String[] { "/*/*/*/*/*/*" });
 		new ConstraintServlet().applyPost("/xml/" + constraintID, params);
 
+		JSONObject[][] results = new JSONObject[3][3];
+		String[][] files = new String[][] { 
+				new String[] { "lido.xml" }, 
+				new String[] { UUID.randomUUID().toString() }, 
+				new String[] { "lido.xml", UUID.randomUUID().toString()}};
+		String[][] constraints = new String[][] { 
+				new String[] { constraintID }, 
+				new String[] { UUID.randomUUID().toString() }, 
+				new String[] { constraintID, UUID.randomUUID().toString()}};
+
 		Map<String, String[]> params2 = getEmptyParams();
-		params2.put("constraintIDs", new String[] { constraintID });
-		params2.put("files", new String[] { "lido.xml" });
-		JSONObject result = new ConstraintExecuteServlet().applyGet("/xml", params2);
+		for (int i = 0; i<3; i++) {
+			for (int j = 0; j<3; j++) {
+				params2.put("files", files[i]);
+				params2.put("constraintIDs", constraints[j]);
+				results[i][j] = new ConstraintExecuteServlet().applyGet("/xml", params2);
+			}
+		}
+
 		deleteConstraint(constraintID);
 
-		assert(result.has(ConstantsJSON.STATUS));
-		assert(result.getString(ConstantsJSON.STATUS).equals(ConstantsJSON.STATUS_SUCCESS));
-		assertExecuteResultObject(result, true);
+		for (int i = 0; i<3; i++) {
+			for (int j = 0; j<3; j++) {
+				JSONObject result = results[i][j];
+				assert(results[i][j].has(ConstantsJSON.STATUS));
+				if (i==0 && j==0) {
+					assertEquals(ConstantsJSON.STATUS_SUCCESS, result.getString(ConstantsJSON.STATUS), i + "/" + j);	
+					assertExecuteResultObject(result, true, false);
+				} else {
+					if (i==1 || j==1) {
+						assertEquals(ConstantsJSON.STATUS_FAILED, result.getString(ConstantsJSON.STATUS), i + "/" + j);							
+					} else {
+						assertEquals(ConstantsJSON.STATUS_PARTIAL, result.getString(ConstantsJSON.STATUS), i + "/" + j);		
+					}
+					assertExecuteResultObject(result, true, false);
+				}
+			}
+		}
 	}
 
 	@Test

@@ -28,7 +28,7 @@
         	"name": "a predefined Lists of Domains",
             "params":[1],
 			"exampleValue":"AAT, GND, or Wikidata",
-			"defaultMap":"stringlist.url-list"
+			"defaultMap":"regexlist.url-list"
         },
 		{"text":"."},
 

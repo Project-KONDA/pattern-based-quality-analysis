@@ -41,6 +41,7 @@ public class NewPatternInitialization {
 	
 	static String id;
 	static String name;
+	static String filename;
 	static String description;
 	static String scope;
 	static String type;
@@ -122,7 +123,7 @@ public class NewPatternInitialization {
 
 	public static void saveVariant() throws IOException {
 		String path = "src/qualitypatternmodel/newservlets/jsons/";
-		String filename = id.toUpperCase() + "_" + language.toUpperCase() + "_" + variantid.toUpperCase() + ".json";
+		filename = id.toUpperCase() + "_" + language.toUpperCase() + "_" + variantid.toUpperCase() + ".json";
 		JSONObject variant = makeVariant();
 		Util.exportJson(variant, path + filename);
 		System.out.println(variant.toString(4));	
@@ -214,5 +215,16 @@ public class NewPatternInitialization {
 		saveVariant();
 		patternConstants();
 		templateInfo();
+		
+		printNextSteps();
+	}
+
+	private static void printNextSteps() {
+		System.out.println("Next Steps: ");
+		System.out.println("1. Create Pattern with name '" + name + "Pattern' in a fitting subfolder of src/qualitypatternmodel/newservlets/patterns");
+		System.out.println("2. Register Pattern in src/qualitypatternmodel/newservlets/initialization/PatternCollection");
+		System.out.println("3. Add test case in test/newservelettests/templatetests/template-config.json and template-data.xml");
+		System.out.println("4. Edit Variant in src/qualitypatternmodel/newservlets/jsons/" + filename);
+		System.out.println("5. Check validity in tests/newservelettest/xmlapitests/APIVariantsXMLTest");
 	}
 }

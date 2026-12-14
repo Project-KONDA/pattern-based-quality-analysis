@@ -1,6 +1,5 @@
 package qualitypatternmodel.utility.xmlprocessors;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.json.JSONArray;
@@ -43,7 +42,7 @@ public class XmlServletUtility {
 		}
 	}
 
-	public static JSONObject queryConstraintsFilePaths(ArrayList<JSONObject> constraints, List<String> filepaths) throws InvalidServletCallException, FailedServletCallException {
+	public static JSONObject queryConstraintsFilePaths(List<JSONObject> constraints, List<String> filepaths) throws InvalidServletCallException, FailedServletCallException {
 		switch (Util.EXECUTION_PROCESSOR) {
 		case ConstantsXml.PROCESSOR_SAXON:
 			return XQueryProcessorSaxon.queryConstraintsFilePaths(constraints, filepaths);

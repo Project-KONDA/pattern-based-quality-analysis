@@ -23,12 +23,12 @@
             "exampleValue":"Work Type References",
             "description":"property of interest that should contain a valid link"
         },
-        {"text":"are valid links to one of "},
+        {"text":"are valid links where the url matches one of"},
         {
             "name":"domain-urls",
             "params":[1],
             "exampleValue":"www.wikidata.org, www.vocab.getty.edu",
-            "description":"domains"
+            "description":"domain regexies"
         },
         {"text":"."},
 

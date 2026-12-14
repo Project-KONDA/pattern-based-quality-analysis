@@ -176,6 +176,11 @@
         "description": "Check if a link value meets a minimum pixel dimension.",
         "id": "LinkImageSizeIso"
     },
+    "Mand2PropOrTextPattern": {
+        "name": "Two properties or text",
+        "description": "Check if an element contains two properties or alternatively text.",
+        "id": "Mand2PropOrText"
+    },
     "ValidLinkSinPattern": {
         "name": "Valid Link (Single)",
         "description": "Check if a link value is a syntactically valid URL.",

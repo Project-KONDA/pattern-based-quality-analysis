@@ -839,6 +839,20 @@
             }
         }
 	],
+    "Mand2PropOrText": [
+		{
+            "expected": {
+                "totalIncidents": 3,
+                "totalFindings": 8
+            },
+            "params": {
+				"0": "//mand2proportext/element",
+				"1": "/@before",
+				"2": "/@after",
+				"3": "/text()"
+            }
+        }
+	],
     "Mand2EleOr": [
 		{
             "expected": {
@@ -1880,9 +1894,10 @@
 				"totalIncidents": 3,
 				"totalFindings": 7
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['vocab.getty.edu/aat/','www.wikidata.org/']",
+				"1": "['.*vocab\\\\.getty\\\\.edu/aat/.*','.*www\\\\.wikidata\\\\.org/.*']",
 				"2": "//linksource/link",
 				"3": "/text()"
 			}
@@ -1892,9 +1907,10 @@
 				"totalIncidents": 2,
 				"totalFindings": 7
 			},
+			"test": true,
 			"params": {
 				"0": "false",
-				"1": "['vocab.getty.edu/aat/']",
+				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
 				"2": "//linksource/link",
 				"3": "/text()"
 			}
@@ -1904,9 +1920,10 @@
 				"totalIncidents": 5,
 				"totalFindings": 7
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['vocab.getty.edu/aat/']",
+				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
 				"2": "//linksource/link",
 				"3": "/text()"
 			}
@@ -1918,9 +1935,10 @@
 				"totalIncidents": 3,
 				"totalFindings": 7
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['vocab.getty.edu/aat/','www.wikidata.org/']",
+				"1": "['.*vocab\\\\.getty\\\\.edu/aat/.*','.*www\\\\.wikidata\\\\.org/.*']",
 				"2": "//linksource/link/text()"
 			}
 		},
@@ -1929,9 +1947,10 @@
 				"totalIncidents": 2,
 				"totalFindings": 7
 			},
+			"test": true,
 			"params": {
 				"0": "false",
-				"1": "['vocab.getty.edu/aat/']",
+				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
 				"2": "//linksource/link/text()"
 			}
 		},
@@ -1940,9 +1959,10 @@
 				"totalIncidents": 5,
 				"totalFindings": 7
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['vocab.getty.edu/aat/']",
+				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
 				"2": "//linksource/link/text()"
 			}
 		}
@@ -1953,9 +1973,10 @@
 				"totalIncidents": 3,
 				"totalFindings": 7
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['vocab.getty.edu/aat/','www.wikidata.org/']",
+				"1": "['.*vocab\\\\.getty\\\\.edu/aat/.*','.*www\\\\.wikidata\\\\.org/.*']",
 				"2": "/link/text()",
 				"3": "//linksource"
 			}
@@ -1965,9 +1986,10 @@
 				"totalIncidents": 2,
 				"totalFindings": 7
 			},
+			"test": true,
 			"params": {
 				"0": "false",
-				"1": "['vocab.getty.edu/aat/']",
+				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
 				"2": "/link/text()",
 				"3": "//linksource"
 			}
@@ -1977,9 +1999,10 @@
 				"totalIncidents": 5,
 				"totalFindings": 7
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['vocab.getty.edu/aat/']",
+				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
 				"2": "/link/text()",
 				"3": "//linksource"
 			}
@@ -2049,9 +2072,10 @@
 				"totalIncidents": 2,
 				"totalFindings": 6
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['vocab.getty.edu\/aat\/','www.wikidata.org\/']",
+				"1": "['.*vocab\\\\.getty\\\\.edu/aat/.*','.*www\\\\.wikidata\\\\.org/.*']",
 				"2": "//linksourcelists/list",
 				"3": "/link/text()"
 			}
@@ -2061,9 +2085,10 @@
 				"totalIncidents": 3,
 				"totalFindings": 6
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['vocab.getty.edu\/aat\/']",
+				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
 				"2": "//linksourcelists/list",
 				"3": "/link/text()"
 			}
@@ -2073,9 +2098,10 @@
 				"totalIncidents": 3,
 				"totalFindings": 6
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['www.wikidata.org\/']",
+				"1": "['.*www\\\\.wikidata\\\\.org/.*']",
 				"2": "//linksourcelists/list",
 				"3": "/link/text()"
 			}
@@ -2085,9 +2111,10 @@
 				"totalIncidents": 6,
 				"totalFindings": 6
 			},
+			"test": true,
 			"params": {
 				"0": "true",
-				"1": "['www.google.org\/']",
+				"1": "['.*www\\\\.google\\\\.org/.*']",
 				"2": "//linksourcelists/list",
 				"3": "/link/text()"
 			}
@@ -2103,6 +2130,17 @@
 			"params": {
 				"0": "true",
 				"1": "//validlink/link",
+				"2": "/text()"
+			}
+		},
+		{
+			"expected": {
+				"totalIncidents": 0,
+				"totalFindings": 11
+			},
+			"params": {
+				"0": "true",
+				"1": "//validlink/lidoconcept/link",
 				"2": "/text()"
 			}
 		}

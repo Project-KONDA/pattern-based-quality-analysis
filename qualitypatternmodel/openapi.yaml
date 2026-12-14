@@ -8,7 +8,10 @@ info:
     - [Quality Pattern Model](https://github.com/Project-KONDA/pattern-based-quality-analysis)
   contact:
     email: arno.kesper@uni-marburg.de
-  version: 1.0.2
+  version: 1.1.0
+servers:
+- url: <url>/
+  description: Current host
 paths:
    /:
     description: "Get the service status"
