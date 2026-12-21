@@ -41,5 +41,17 @@ public class ConstantsError {
 	public static final String INVALID_NAMESPACE_PREFIX = "Invalid namespace prefix defined. prefixes must match [a-zA-Z]+. Special case is the default namespace, that is defined via an empty key value.";
 	public static final String INVALID_VARIANT_ID = "Invalid variant ID defined. Variant IDs must " + Constants.ID_REGEX + ".";
 	public static final String INVALID_VARIANT_PREDEFINITION = "Variant has an invalid predefinition for a reference, that has a follow-up reference.";
+
+	// Errors - regex
+	public static final String REGEX_BRACKETCLOSE = "invalid closing bracket at character ";
+	public static final String REGEX_BRACKETMISSING = "missing closing brackets";
+	public static final String REGEX_ESCAPELAST = "invalid trailing escape character";
+	public static final String REGEX_ESCAPE = "invalid escape at character ";
+	public static final String REGEX_QUANTIFIERSTART = "invalid quantifier at start: ";
+	public static final String REGEX_QUANTIFIERAFTER = "invalid quantifier combination: ";
+	public static final String REGEX_QUANTIFIERDOUBLE = "two quantifiers after each other";
+	public static final String REGEX_CLASSEMPTY = "empty character class";
+	public static final String REGEX_GROUPUNSUPPORTED = "regex group '(?:' is not supported. use default brackets instead";
+	public static final String REGEX_UNKNOWN = "reason could not determined, please report case as issue. possible reasons: invalid quantifier bounds, invalid character class";
 	
 }

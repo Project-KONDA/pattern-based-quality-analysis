@@ -10,8 +10,8 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import qualitypatternmodel.exceptions.InvalidityException;
-import qualitypatternmodel.operators.impl.MatchImpl;
 import qualitypatternmodel.patternstructure.Language;
+import qualitypatternmodel.utility.RegExValidator;
 
 public class RegExTest {
 	
@@ -40,7 +40,7 @@ public class RegExTest {
     @MethodSource("provideFlattenedData")
     @DisplayName("Regex string-level validation")
     void testRegex (String regex, String input, String expected) throws InvalidityException {
-		String res = MatchImpl.matches(input, regex, Language.XML);
+		String res = RegExValidator.matches(input, regex, Language.XML);
 		assertEquals(expected, res);
     }
     

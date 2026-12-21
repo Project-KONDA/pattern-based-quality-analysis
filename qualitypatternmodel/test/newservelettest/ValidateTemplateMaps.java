@@ -14,8 +14,8 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import qualitypatternmodel.operators.ComparisonOperator;
-import qualitypatternmodel.operators.impl.MatchImpl;
 import qualitypatternmodel.patternstructure.Language;
+import qualitypatternmodel.utility.RegExValidator;
 import qualitypatternmodel.utility.Util;
 
 public class ValidateTemplateMaps {
@@ -72,7 +72,7 @@ public class ValidateTemplateMaps {
 
 	public void testRegexEntry(String value) throws Exception {
 		assertDoesNotThrow(()-> {
-			MatchImpl.matches("", value, Language.XML);
+			RegExValidator.matches("", value, Language.XML);
 		});
 	}
 
@@ -87,7 +87,7 @@ public class ValidateTemplateMaps {
 			JSONArray list = new JSONArray(value);
 			assert(list.length()>0);
 			for (int i = 0; i<list.length(); i++) {
-				MatchImpl.matches("", list.getString(i), Language.XML);
+				RegExValidator.matches("", list.getString(i), Language.XML);
 			}
 		});
 	}
