@@ -1894,7 +1894,6 @@
 				"totalIncidents": 3,
 				"totalFindings": 7
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "['.*vocab\\\\.getty\\\\.edu/aat/.*','.*www\\\\.wikidata\\\\.org/.*']",
@@ -1907,7 +1906,6 @@
 				"totalIncidents": 2,
 				"totalFindings": 7
 			},
-			"test": true,
 			"params": {
 				"0": "false",
 				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
@@ -1920,7 +1918,6 @@
 				"totalIncidents": 5,
 				"totalFindings": 7
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
@@ -1935,7 +1932,6 @@
 				"totalIncidents": 3,
 				"totalFindings": 7
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "['.*vocab\\\\.getty\\\\.edu/aat/.*','.*www\\\\.wikidata\\\\.org/.*']",
@@ -1947,7 +1943,6 @@
 				"totalIncidents": 2,
 				"totalFindings": 7
 			},
-			"test": true,
 			"params": {
 				"0": "false",
 				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
@@ -1959,7 +1954,6 @@
 				"totalIncidents": 5,
 				"totalFindings": 7
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
@@ -1973,7 +1967,6 @@
 				"totalIncidents": 3,
 				"totalFindings": 7
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "['.*vocab\\\\.getty\\\\.edu/aat/.*','.*www\\\\.wikidata\\\\.org/.*']",
@@ -1986,7 +1979,6 @@
 				"totalIncidents": 2,
 				"totalFindings": 7
 			},
-			"test": true,
 			"params": {
 				"0": "false",
 				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
@@ -1999,7 +1991,6 @@
 				"totalIncidents": 5,
 				"totalFindings": 7
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
@@ -2072,7 +2063,6 @@
 				"totalIncidents": 2,
 				"totalFindings": 6
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "['.*vocab\\\\.getty\\\\.edu/aat/.*','.*www\\\\.wikidata\\\\.org/.*']",
@@ -2085,7 +2075,6 @@
 				"totalIncidents": 3,
 				"totalFindings": 6
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "[\".*vocab\\\\.getty\\\\.edu/aat/.*\"]",
@@ -2098,7 +2087,6 @@
 				"totalIncidents": 3,
 				"totalFindings": 6
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "['.*www\\\\.wikidata\\\\.org/.*']",
@@ -2111,7 +2099,6 @@
 				"totalIncidents": 6,
 				"totalFindings": 6
 			},
-			"test": true,
 			"params": {
 				"0": "true",
 				"1": "['.*www\\\\.google\\\\.org/.*']",
