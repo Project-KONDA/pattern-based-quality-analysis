@@ -36,9 +36,8 @@ import qualitypatternmodel.patternstructure.CompletePattern;
 import qualitypatternmodel.patternstructure.Language;
 import qualitypatternmodel.patternstructure.PatternElement;
 import qualitypatternmodel.utility.ConstantsError;
-import qualitypatternmodel.utility.ConstantsJSON;
 import qualitypatternmodel.utility.ConstantsNeo;
-import qualitypatternmodel.utility.xmlprocessors.XmlServletUtility;
+import qualitypatternmodel.utility.RegExValidator;
 
 /**
  * <!-- begin-user-doc -->
@@ -189,8 +188,11 @@ public class MatchImpl extends BooleanOperatorImpl implements Match {
 			if (abstractionLevel == AbstractionLevel.CONCRETE) {
 				if (regularExpression instanceof TextLiteralParam) {
 					TextLiteralParam regex = (TextLiteralParam) regularExpression;
-					if (!isValidRegex(regex.getValue(), ((CompletePattern) getAncestor(CompletePattern.class)).getLanguage()))
-						throw new InvalidityException("Regular Expression invalid: " + regex.getValue());
+					Language lang = ((CompletePattern) getAncestor(CompletePattern.class)).getLanguage();
+					if (!isValidRegex(regex.getValue(), lang)) {
+						String reason = RegExValidator.findInvalidRegexReason(regex.getValue());
+						throw new InvalidityException("Regular Expression invalid: " + regex.getValue() + ": " + reason);
+					}	
 				}
 				else {
 					TextListParam regex = (TextListParam) regularExpression;
@@ -704,28 +706,7 @@ public class MatchImpl extends BooleanOperatorImpl implements Match {
 
 	@Override
 	public Boolean isValidRegex(String regex, Language lang) {
-		try {
-			matches( "", regex, lang);
-			return true;
-		} catch (InvalidityException e) {
-			return false;
-		}
-		
-	}
-	
-	public static String matches (String teststring, String regex, Language lang) throws InvalidityException {
-		switch (lang) {
-		case XML:
-			String query = "matches(\'" + teststring + "\', \'" + regex + "\')";
-			return XmlServletUtility.executeQuery(query).getJSONObject(0).getString(ConstantsJSON.RESULT_SNIPPET);
-		case RDF:
-		case NEO4J:
-		default:
-			System.err.println("RegEx-Validation not implemented for " + lang);
-			return "";
-	}
-		
-		
+		return RegExValidator.isValidRegex(regex, lang);
 	}
 
 } //MatchImpl

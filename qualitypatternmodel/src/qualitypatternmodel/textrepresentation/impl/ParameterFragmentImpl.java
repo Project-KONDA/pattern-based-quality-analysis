@@ -1295,7 +1295,10 @@ public class ParameterFragmentImpl extends FragmentImpl implements ParameterFrag
 			try {
 				p.setValueFromString(myValue);
 			} catch (InvalidityException e) {
-				throw new InvalidityException( "Error when mapping " + value + " to " + myValue + " with map " + getValueMap() , e);
+				if (getValueMap() != null)
+					throw new InvalidityException( "Error when mapping " + value + " to " + myValue + " with map " + getValueMap() , e);
+				else 
+					throw new InvalidityException( "Invalid value: " + value + ":  " + e.getMessage() , e);
 			}
 		}
 	}

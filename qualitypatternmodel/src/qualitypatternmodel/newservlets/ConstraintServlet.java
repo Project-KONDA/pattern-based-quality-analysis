@@ -321,6 +321,8 @@ public class ConstraintServlet extends HttpServlet {
 				}
 			}
 			if (custom) {
+				if (!output.has(ConstantsJSON.SUCCESS))
+					output.put(ConstantsJSON.SUCCESS, new JSONArray());
 				output.getJSONArray(ConstantsJSON.SUCCESS).put(ConstantsJSON.CUSTOM);
 			}
 		} catch (JSONException e) {
